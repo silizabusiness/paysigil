@@ -1,0 +1,12 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import './node-wasm-shim.mjs';
+const E = await import('../src/engine.js');
+const ev = JSON.parse(readFileSync('evidence-anchor.json', 'utf8'));
+const onchain = await E.readAnchorTransaction(ev.txHash);
+console.log(JSON.stringify(onchain, null, 1));
+const receipts = JSON.parse(readFileSync('demo-receipts.json', 'utf8'));
+const anchor = { network: 'BSC Testnet', chainId: 97, txHash: ev.txHash, blockNumber: ev.blockNumber, from: ev.from, payload: ev.payload, calldata: ev.calldata };
+const anchored = receipts.map((r) => E.attachAnchor(r, anchor));
+writeFileSync('demo-receipts.json', JSON.stringify(anchored, null, 2));
+const v = E.verifyReceipt(anchored[1], { anchorOnChain: onchain });
+console.log(JSON.stringify(v, null, 1));

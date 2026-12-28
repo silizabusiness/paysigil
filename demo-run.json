@@ -1,0 +1,109 @@
+{
+  "run": {
+    "runId": "PS-2026-12-DEMO",
+    "period": "2026-12",
+    "employerLabel": "Northwind Studio",
+    "chain": "bsc",
+    "chainId": 56,
+    "protocolAdapter": "0x96F77C57a9fD3C3bD9fa249dEd3D81335BFD053b",
+    "forwarder": "0x4902fdf89caa9f5957892367fe6ef2fa65daa607",
+    "token": {
+      "symbol": "USDT",
+      "address": "0x55d398326f99059ff775485246999027b3197955",
+      "decimals": 18
+    },
+    "totalUnits": "15400750000000000000000",
+    "total": "15,400.75",
+    "fundingNoteCommitment": "0xf2e63f181c8c4b05a75c221696c951a60f5035fe39c92386399433d1747889e1",
+    "createdAt": "2026-12-28T08:26:58.999Z",
+    "slips": [
+      {
+        "employeeId": "E001",
+        "name": "Marta Soler",
+        "role": "Lead Engineer",
+        "payAddress": "4y6tbPGqb7ow732nxwVNoiMfkj8ZhYh5iFt2ANoeCixityArr4X1kGLxnhLXJLXp4sBgRcH4swLReqrSDDZz8ukf6xr64y8bJVbPmrz51u1LX8zV55na87At4dt2YUsUFF7Mgm8UH6Ex2C6MjYsi5zBAKn33EgZ1w3yFNWu4npsZB4NGSzuULBBX",
+        "payAddressFingerprint": "fa92ae92e7a2",
+        "amount": "4,850",
+        "amountUnits": "4850000000000000000000",
+        "resourceCommitment": "0xa76c60a343c297ab4597de61d4c85ad9520b0170cc4c096b752f9ed430ed406d",
+        "resource": {
+          "isEphemeral": false,
+          "quantity": "4850000000000000000000",
+          "logicRef": "vKtKNI4JGkeSOmAtCdeQd/+KMfInNVyazfYotpANufM=",
+          "labelRef": "/7QC896dXb9uwE0CnF53nyRZc5wMCu4QSpiibiws5FU=",
+          "valueRef": "KOAniVOAdsHksxughcsB2UDP2fTi5JWtNUZSGkW77gk=",
+          "nonce": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "randSeed": "gFCtqYVC1PGCLgXY6uiu6PmJnZXM/m+SYTXwwgCaG28=",
+          "nkCommitment": "YLISKTXH4fkxtRA1WeAkLd/GbAs1Cx65JuaG9i/HRLQ="
+        }
+      },
+      {
+        "employeeId": "E002",
+        "name": "Jonas Weber",
+        "role": "Product Designer",
+        "payAddress": "4qg9BdEw5v2cACdzDkf62GCCWDrkb2QVjovZT8xeny9qqsiF3jkDSzCimd2bAS1fsv7BPAE7Zrib9iqcoAkwSB9Tm7cLDcfL9deuUzksShHAVkbKZQDhnhCRPAk5w74WTKjLkKKT81Q8oDLr35BoXxSStMxPmrjS6aWDGzth9bL9WRgVbcApNXeA",
+        "payAddressFingerprint": "64c92afd29f1",
+        "amount": "3,900",
+        "amountUnits": "3900000000000000000000",
+        "resourceCommitment": "0x017937ec2a9e0f93d84122ede63fc928fbf7ab08745fee8d57e75fe1fb96940e",
+        "resource": {
+          "isEphemeral": false,
+          "quantity": "3900000000000000000000",
+          "logicRef": "vKtKNI4JGkeSOmAtCdeQd/+KMfInNVyazfYotpANufM=",
+          "labelRef": "/7QC896dXb9uwE0CnF53nyRZc5wMCu4QSpiibiws5FU=",
+          "valueRef": "0S0oNoFfl8JySXmHv7X6ZgYswHGEwHNVd2cEelgtmtc=",
+          "nonce": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "randSeed": "tSvZva93ePAsYVIu/j/piX6+p3sQXSCinRnfOKJGRRo=",
+          "nkCommitment": "E+YH+5xrvHBv1NhledyUqkzmJAuT3P0lqXAN8odsXwQ="
+        }
+      },
+      {
+        "employeeId": "E003",
+        "name": "Aiko Tanaka",
+        "role": "Data Analyst",
+        "payAddress": "3k5t7VeiBZWcQ67aubeJdFb5abcWSXYn9Tg9YCPqLjTG1ttm8gAuJQobqe4Z42WANKQqggk43gjrmJY7WpeoHcRb1L2tYyC7EJWxExMn4nbARkqM4w86MihKh7Q6YvkZXdqzoqQGvZPn6fwHmWz3Hd6KsA8RChUSqhnSfJT9KynXHrP1FNMoPZsK",
+        "payAddressFingerprint": "548769201a32",
+        "amount": "3,450.75",
+        "amountUnits": "3450750000000000000000",
+        "resourceCommitment": "0xd63e9277633c43b91265d99c658cad0ecb6c913be71d413e5e3cd2f6b4302f1f",
+        "resource": {
+          "isEphemeral": false,
+          "quantity": "3450750000000000000000",
+          "logicRef": "vKtKNI4JGkeSOmAtCdeQd/+KMfInNVyazfYotpANufM=",
+          "labelRef": "/7QC896dXb9uwE0CnF53nyRZc5wMCu4QSpiibiws5FU=",
+          "valueRef": "1fEpElEYqPwEjxAwZfMxbymfr3I6B6Ep6dEpYEsOoIc=",
+          "nonce": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "randSeed": "gADmEsLx71lPujrbQCRuzQOKq77E+iKY4+/5A+K0yto=",
+          "nkCommitment": "iVL/TAZ9aY4qhi5kxwkmDbjFxprNEKpDu8wMswifqdM="
+        }
+      },
+      {
+        "employeeId": "E004",
+        "name": "Diego Ramos",
+        "role": "Growth Lead",
+        "payAddress": "3P8nosngn9fZWHRbBFuvPsJHKbEKChPGZypN1p9HNDtNt1KfQEL7DAsM4PVrRtKhNaUwGjbPCsUVX4gvXe5broWYfmG85aWLB77P8J7aP2GYkheBJRGt66CY83N2SYrWKisNwWEQqJNUHLBnLHnTSZiF8TN7JufhnM3wmXC51Sf8DfJzAjJSFa33",
+        "payAddressFingerprint": "84a0b50efcc0",
+        "amount": "3,200",
+        "amountUnits": "3200000000000000000000",
+        "resourceCommitment": "0x628054ad35d6c2324debe5905d2557a84594cd6a1ee2ae82afa39d7896e7f2ca",
+        "resource": {
+          "isEphemeral": false,
+          "quantity": "3200000000000000000000",
+          "logicRef": "vKtKNI4JGkeSOmAtCdeQd/+KMfInNVyazfYotpANufM=",
+          "labelRef": "/7QC896dXb9uwE0CnF53nyRZc5wMCu4QSpiibiws5FU=",
+          "valueRef": "fa83B6LKz6Kan5SSq+JiARW0JAPa3HusJAz8d0OlXzs=",
+          "nonce": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "randSeed": "1qD9U9Yz7C/c0OHlHfzA1lYQJFO05sSdYljCA7YWGg4=",
+          "nkCommitment": "F5KQvqLRSoDBNpzZn5omqkbbC12uPhH+ZMuO1XhGxtk="
+        }
+      }
+    ]
+  },
+  "merkleRoot": "0xb2bbc24cd88348451b715d96f49f3e8fa07255ff98525749a25a06331ad81ff6",
+  "leaves": [
+    "0x67fc23517732f471f420792359509c73d0c5d41ab878165e8e61ebbe08dd2056",
+    "0xb440a42344bb7487322cd136c3538960f2a8b13c3064fcc31572848a8acef6d0",
+    "0x3a026601925772f2c6b9b4c02ada7721d151095a5681aa8dabeb040590ce2786",
+    "0x99f947fac761638b587fc5d978aad671544cce6c116a2ea369b5f1d37db8f391"
+  ]
+}

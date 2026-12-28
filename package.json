@@ -1,0 +1,27 @@
+{
+  "name": "paysigil",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anomaorg/anoma-app-sdk": "^2.0.1",
+    "@noble/hashes": "^1.8.2",
+    "viem": "^2.58.15"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  }
+}

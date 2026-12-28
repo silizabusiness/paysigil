@@ -1,0 +1,7 @@
+node_modules/
+profile-assets/video/*.wav
+profile-assets/video/v*.mp4
+profile-assets/video/a*.wav
+profile-assets/video/video_only.mp4
+profile-assets/video/chk-*.png
+profile-assets/build/

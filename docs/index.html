@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paysigil — Private payroll receipts for AnomaPay</title>
+<meta name="description" content="Paysigil builds private payroll on AnomaPay and issues selective-disclosure payslip receipts that an auditor can verify against a BSC testnet anchor." />
+<link rel="icon" type="image/png" href="./favicon.png" />
+<link rel="apple-touch-icon" href="./logo.png" />
+  <script type="module" crossorigin src="./assets/index-DVdFfUwh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ZRhHsBMK.css">
+</head>
+<body>
+<div class="bg"></div>
+<header class="top">
+  <a class="brand" href="#payroll" data-nav="payroll">
+    <img src="./logo.png" alt="Paysigil logo" width="44" height="44" />
+    <span>
+      <strong>Paysigil</strong>
+      <em>Private payroll receipts</em>
+    </span>
+  </a>
+  <nav class="tabs" aria-label="Primary">
+    <button class="tab active" data-view="payroll">Payroll</button>
+    <button class="tab" data-view="receipts">Receipts</button>
+    <button class="tab" data-view="verify">Verify</button>
+    <button class="tab" data-view="network">Network</button>
+  </nav>
+  <div class="netpill" id="netpill">AnomaPay · connecting</div>
+</header>
+
+<main>
+  <section class="view active" id="view-payroll">
+    <div class="hero">
+      <div>
+        <p class="kicker">AnomaPay · BNB Smart Chain</p>
+        <h1>Pay the team privately.<br/>Prove one payslip.</h1>
+        <p class="lead">Paysigil turns a payroll roster into real AnomaPay shielded notes with the official SDK, then seals every payslip into a salted Merkle tree. An employee or auditor opens exactly one line. The rest of the payroll stays closed.</p>
+      </div>
+      <div class="hero-card">
+        <img src="./logo.png" alt="" width="72" height="72" />
+        <div>
+          <span>Demo run anchored on BSC testnet</span>
+          <strong id="hero-root">—</strong>
+          <a id="hero-tx" href="https://testnet.bscscan.com/tx/0xd362683d52037d902430d8dff72652e84f1952fff7d2f0813ee2c32198a77ba2" target="_blank" rel="noopener">View anchor transaction</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <article class="panel">
+        <div class="panel-h">
+          <h2>Payroll roster</h2>
+          <div class="row-actions">
+            <button class="btn ghost" id="btn-demo" type="button">Load demo roster</button>
+            <button class="btn ghost" id="btn-add" type="button">Add employee</button>
+          </div>
+        </div>
+        <div class="fields">
+          <label>Employer <input id="employer" value="Northwind Studio" /></label>
+          <label>Period <input id="period" value="2026-12" /></label>
+          <label>Token
+            <select id="token"></select>
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table id="roster">
+            <thead><tr><th>Employee</th><th>Role</th><th>AnomaPay pay address</th><th>Amount</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="csv-row">
+          <label class="btn ghost file">Import CSV<input id="csv" type="file" accept=".csv,text/csv" hidden /></label>
+          <button class="btn ghost" id="btn-csv-sample" type="button">Download CSV template</button>
+          <span class="muted" id="roster-status">Each pay address is checked with the AnomaPay SDK checksum.</span>
+        </div>
+        <div class="runbar">
+          <div><span class="muted">Employees</span><strong id="sum-count">0</strong></div>
+          <div><span class="muted">Payroll total</span><strong id="sum-total">0</strong></div>
+          <button class="btn primary" id="btn-build" type="button">Build shielded payroll</button>
+        </div>
+        <p class="error" id="build-error" hidden></p>
+      </article>
+
+      <article class="panel" id="result-panel">
+        <div class="panel-h"><h2>Shielded payroll run</h2><span class="tag" id="run-tag">Waiting</span></div>
+        <div id="run-empty" class="empty">
+          <p>Build a payroll to create the employer funding note and one shielded output note per employee, using the live AnomaPay configuration for BNB Smart Chain.</p>
+        </div>
+        <div id="run-body" hidden>
+          <dl class="kv" id="run-kv"></dl>
+          <h3>Output notes</h3>
+          <div class="notes" id="run-notes"></div>
+          <div class="row-actions">
+            <button class="btn primary" id="btn-issue" type="button">Issue selective receipts</button>
+            <button class="btn ghost" id="btn-export-run" type="button">Export run JSON</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="view" id="view-receipts">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Selective disclosure</p>
+        <h1>One payslip, opened on purpose.</h1>
+        <p class="lead">Each receipt reveals a single employee line, the opening of that employee’s AnomaPay note, and a Merkle proof to the payroll root. Other salaries are not in the file.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <article class="panel">
+        <div class="panel-h"><h2>Issued receipts</h2><span class="tag" id="receipt-count">0</span></div>
+        <div id="receipt-list" class="receipt-list"></div>
+        <div class="row-actions">
+          <button class="btn ghost" id="btn-load-demo-receipts" type="button">Load anchored demo receipts</button>
+          <button class="btn ghost" id="btn-download-all" type="button">Download all receipts</button>
+        </div>
+      </article>
+      <article class="panel">
+        <div class="panel-h"><h2>Payslip preview</h2><span class="tag" id="slip-tag">None selected</span></div>
+        <div id="slip-preview" class="slip"></div>
+        <div class="row-actions">
+          <button class="btn primary" id="btn-download-slip" type="button">Download this receipt</button>
+          <button class="btn ghost" id="btn-copy-slip" type="button">Copy receipt JSON</button>
+          <button class="btn ghost" id="btn-send-verify" type="button">Verify this receipt</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="view" id="view-verify">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Auditor desk</p>
+        <h1>Check a receipt without the payroll.</h1>
+        <p class="lead">Paste a receipt, or open the anchored demo. Paysigil recomputes the AnomaPay note commitment, the salted leaf, the Merkle path, and reads the BSC testnet anchor.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <article class="panel">
+        <div class="panel-h"><h2>Receipt</h2></div>
+        <textarea id="verify-input" spellcheck="false" placeholder="Paste a Paysigil receipt JSON"></textarea>
+        <div class="fields">
+          <label>Expected payroll root (optional)<input id="expected-root" placeholder="0x…" /></label>
+        </div>
+        <div class="row-actions">
+          <button class="btn primary" id="btn-verify" type="button">Verify receipt</button>
+          <button class="btn ghost" id="btn-verify-demo" type="button">Load demo receipt</button>
+          <label class="btn ghost file">Open receipt file<input id="verify-file" type="file" accept="application/json,.json" hidden /></label>
+          <button class="btn ghost" id="btn-tamper" type="button">Tamper amount (demo)</button>
+        </div>
+        <p class="error" id="verify-error" hidden></p>
+      </article>
+      <article class="panel">
+        <div class="panel-h"><h2>Verification result</h2><span class="tag" id="verify-tag">Not checked</span></div>
+        <div id="verify-result" class="checks"><p class="muted">No receipt checked yet.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="view" id="view-network">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Live evidence</p>
+        <h1>What is real, and where it lives.</h1>
+        <p class="lead">AnomaPay settles on BNB Smart Chain mainnet. Paysigil reads that live configuration and the protocol adapter, and anchors payroll roots on BSC testnet so judges can verify them without spending mainnet funds.</p>
+      </div>
+    </div>
+    <div class="grid-3" id="net-cards"></div>
+    <article class="panel">
+      <div class="panel-h"><h2>AnomaPay tokens on BNB Smart Chain</h2><button class="btn ghost" id="btn-refresh-net" type="button">Refresh live data</button></div>
+      <div class="table-wrap"><table id="token-table"><thead><tr><th>Symbol</th><th>Name</th><th>Contract</th><th>Decimals</th></tr></thead><tbody></tbody></table></div>
+    </article>
+    <article class="panel">
+      <div class="panel-h"><h2>Privacy boundary</h2></div>
+      <div class="limits">
+        <div><h3>Hidden by AnomaPay</h3><p>Inside the shielded pool, a transfer does not publish the sender, the receiver, or the amount. Paysigil builds those output notes with the official SDK.</p></div>
+        <div><h3>Visible at the edges</h3><p>A deposit or withdrawal shows the public wallet that entered or left the pool. The proving service sees witness data while it builds the proof.</p></div>
+        <div><h3>What a receipt reveals</h3><p>A Paysigil receipt is selective disclosure. Whoever holds it sees that one payslip: name, amount, pay address and note opening. It does not reveal the other employees.</p></div>
+        <div><h3>What the anchor reveals</h3><p>The BSC testnet anchor stores the payroll root, the run id, the funding-note commitment and the employee count. It does not store salaries or pay addresses.</p></div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <span>Paysigil · built for the AnomaPay track of the BNB Privacy Hackathon</span>
+  <span id="foot-sdk">@anomaorg/anoma-app-sdk 2.0.1</span>
+</footer>
+</body>
+</html>
