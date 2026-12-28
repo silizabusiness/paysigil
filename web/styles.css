@@ -150,3 +150,12 @@ h1 { font-size: 34px; margin-bottom: 8px; }
 .panel { padding: 14px 16px; }
 th, td { padding: 7px 8px; }
 .hero-card strong { word-break: break-all; }
+
+/* Mobile: keep the tab row inside the viewport. */
+@media (max-width: 480px) {
+  .top { padding-left: 16px; padding-right: 16px; gap: 12px; }
+  main { padding-left: 16px; padding-right: 16px; }
+  footer { padding-left: 16px; padding-right: 16px; }
+  .tabs { margin-left: 0; flex-wrap: wrap; max-width: 100%; }
+  .tab { padding-left: 12px; padding-right: 12px; }
+}
